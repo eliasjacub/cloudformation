@@ -1,6 +1,25 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: Creates an Amazon S3 bucket.
+Description: Creates an S3 bucket with public read access to its objects.
 
 Resources:
   S3Bucket:
     Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: false
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: false
+
+  S3BucketPublicReadPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref S3Bucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowPublicRead
+            Effect: Allow
+            Principal: '*'
+            Action: s3:GetObject
+            Resource: !Sub '${S3Bucket.Arn}/*'

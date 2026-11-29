@@ -3,5 +3,5 @@ AWSTemplateFormatVersion: '2010-09-09'
 Description: Creates an Amazon S3 bucket.
 
 Resources:
-  S3Bucket:
+  S3Bucket3243254:
     Type: AWS::S3::Bucket
